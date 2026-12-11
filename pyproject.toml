@@ -1,0 +1,28 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "suprsonic-haystack"
+version = "0.1.0"
+description = "Suprsonic for Haystack: Google search (web, News, Scholar, Shopping, Maps places and reviews) and page fetching with one API key."
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+authors = [{ name = "Suprsonic", email = "support@suprsonic.ai" }]
+keywords = ["haystack", "suprsonic", "web-search", "serp", "google-maps", "scraping", "rag", "agents"]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "License :: OSI Approved :: MIT License",
+  "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+dependencies = ["haystack-ai>=3.0.0", "httpx>=0.24.0"]
+
+[project.urls]
+Homepage = "https://suprsonic.ai/integrations?utm_source=pypi&utm_medium=haystack"
+Documentation = "https://github.com/founden-bot/suprsonic-haystack#readme"
+Source = "https://github.com/founden-bot/suprsonic-haystack"
+Issues = "https://github.com/founden-bot/suprsonic-haystack/issues"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/haystack_integrations"]
