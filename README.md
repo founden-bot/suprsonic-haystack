@@ -51,4 +51,6 @@ Runnable scripts live in [`examples/`](https://github.com/founden-bot/suprsonic-
 
 Get a key with 25 free credits at [suprsonic.ai/get-api-key](https://suprsonic.ai/get-api-key?utm_source=pypi&utm_medium=haystack&utm_campaign=readme) and set `SUPRSONIC_API_KEY`. A search in `serp` mode costs 1 credit, a Maps page 2, a fast fetch 1; failed calls cost nothing. Credits are bought once, with no subscription, and never expire: [$9 for 500](https://suprsonic.ai/get-api-key?buy_pack=starter_500&utm_source=pypi&utm_medium=haystack&utm_campaign=readme), [$25 for 2,000](https://suprsonic.ai/get-api-key?buy_pack=builder_2000&utm_source=pypi&utm_medium=haystack&utm_campaign=readme), or a [$25 balance priced per 1,000 calls](https://suprsonic.ai/get-api-key?buy_pack=balance_25&utm_source=pypi&utm_medium=haystack&utm_campaign=readme) ($3 per 1,000 searches).
 
+Need keyless pay-per-call for autonomous agents? All 26 capabilities (including search, scraping, video download, SRT/VTT subtitles, and Google Maps) are also live at [suprsonic.ai/pay-per-call](https://suprsonic.ai/pay-per-call) ($0.01 to $0.09/call via x402 Base USDC or Stripe MPP).
+
 API reference: https://suprsonic.ai/docs/api. Issues: https://github.com/founden-bot/suprsonic-haystack/issues. Contact: support@suprsonic.ai.
