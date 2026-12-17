@@ -54,3 +54,9 @@ Get a key with 25 free credits at [suprsonic.ai/get-api-key](https://suprsonic.a
 Need keyless pay-per-call for autonomous agents? All 26 capabilities (including search, scraping, video download, SRT/VTT subtitles, and Google Maps) are also live at [suprsonic.ai/pay-per-call](https://suprsonic.ai/pay-per-call) ($0.01 to $0.09/call via x402 Base USDC or Stripe MPP).
 
 API reference: https://suprsonic.ai/docs/api. Issues: https://github.com/founden-bot/suprsonic-haystack/issues. Contact: support@suprsonic.ai.
+
+### Official Integrations & Agent Protocols
+- **Official Make.com App** (approved and live across all Make zones): search **Suprsonic** in Make's scenario builder ([setup guide](https://suprsonic.ai/integrations/make)).
+- **Remote MCP Server**: `https://suprsonic.ai/v1/mcp` (Official MCP Registry: `ai.suprsonic/mcp`).
+- **A2A v0.3 Agent Endpoint**: `https://suprsonic.ai/a2a` (`/.well-known/agent-card.json`, verified on A2A Registry & Agentry).
+- **26 Keyless HTTP 402 Endpoints**: `$0.01-$0.09/call` via x402 (Base USDC) and Stripe MPP ([catalog](https://suprsonic.ai/pay-per-call) | [x402 v2 Bazaar](https://suprsonic.ai/discovery/resources)).
