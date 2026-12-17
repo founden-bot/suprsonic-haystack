@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "suprsonic-haystack"
-version = "0.1.0"
+version = "0.1.1"
 description = "Suprsonic for Haystack: Google search (web, News, Scholar, Shopping, Maps places and reviews) and page fetching with one API key."
 readme = "README.md"
 requires-python = ">=3.11"
@@ -19,7 +19,9 @@ classifiers = [
 dependencies = ["haystack-ai>=3.0.0", "httpx>=0.24.0"]
 
 [project.urls]
-Homepage = "https://suprsonic.ai/integrations?utm_source=pypi&utm_medium=haystack"
+Homepage = "https://suprsonic.ai/integrations/haystack?utm_source=pypi&utm_medium=haystack"
+Pricing = "https://suprsonic.ai/get-api-key?buy_pack=starter_500&utm_source=pypi&utm_medium=haystack"
+Pay-Per-Call = "https://suprsonic.ai/pay-per-call"
 Documentation = "https://github.com/founden-bot/suprsonic-haystack#readme"
 Source = "https://github.com/founden-bot/suprsonic-haystack"
 Issues = "https://github.com/founden-bot/suprsonic-haystack/issues"
