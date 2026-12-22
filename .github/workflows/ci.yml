@@ -6,8 +6,6 @@ on:
   pull_request:
   release:
     types: [published]
-  schedule:
-    - cron: "0 6 * * 1"
   workflow_dispatch:
 
 jobs:
@@ -19,23 +17,24 @@ jobs:
         with:
           python-version: "3.11"
       - run: pip install -e . pytest
-      - run: pytest tests -v
+      - run: pytest tests -v -k "not live"
 
+  # Against the real API at https://suprsonic.ai: every push to main (so before every release) and every release.
+  # A pull request from a fork gets no secrets from GitHub, so it runs the unit tests alone.
   live-integration-tests:
     runs-on: ubuntu-latest
-    if: github.event_name == 'schedule' || github.event_name == 'release' || github.event_name == 'workflow_dispatch' || github.event_name == 'push'
+    if: github.event_name != 'pull_request'
+    env:
+      SUPRSONIC_API_KEY: ${{ secrets.SUPRSONIC_API_KEY }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
       - run: pip install -e . pytest
-      - name: Run live tests against https://suprsonic.ai
-        env:
-          SUPRSONIC_API_KEY: ${{ secrets.SUPRSONIC_API_KEY }}
-        run: |
-          if [ -z "$SUPRSONIC_API_KEY" ]; then
-            echo "SUPRSONIC_API_KEY repository secret is not configured; skipping live call."
-            exit 0
-          fi
-          pytest tests -v -k "live"
+      - name: The key is set (without it the live tests would be skipped and look passed)
+        run: test -n "$SUPRSONIC_API_KEY"
+      - name: Live tests against https://suprsonic.ai
+        run: pytest tests -v -k "live"
+      - name: The example, run as the README shows it
+        run: python examples/search_and_fetch_pipeline.py
