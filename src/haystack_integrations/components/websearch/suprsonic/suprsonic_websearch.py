@@ -9,7 +9,7 @@ from haystack.utils import Secret
 logger = logging.getLogger(__name__)
 
 API_URL = "https://suprsonic.ai/v1/search"
-USER_AGENT = "suprsonic-haystack/0.1.0"
+USER_AGENT = "suprsonic-haystack/0.1.2"
 Mode = Literal["serp", "ai", "deep"]
 Vertical = Literal["web", "news", "scholar", "shopping", "maps", "reviews"]
 
@@ -25,7 +25,15 @@ def _error_text(response: httpx.Response) -> str:
         return response.text[:300]
     error = body.get("error") if isinstance(body.get("error"), dict) else body.get("detail")
     if isinstance(error, dict):
-        return ": ".join(str(error[k]) for k in ("title", "detail") if error.get(k))
+        parts = [str(error[k]) for k in ("title", "detail") if error.get(k)]
+        base = ": ".join(parts)
+        pay_url = error.get("payment_url")
+        alt = error.get("alternative_action")
+        if pay_url and str(pay_url) not in base:
+            return f"{base} ({pay_url})" if base else str(pay_url)
+        if alt and str(alt) not in base:
+            return f"{base} {alt}" if base else str(alt)
+        return base
     return str(error or "")[:300]
 
 

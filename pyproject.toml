@@ -4,13 +4,13 @@ build-backend = "hatchling.build"
 
 [project]
 name = "suprsonic-haystack"
-version = "0.1.1"
-description = "Suprsonic for Haystack: Google search (web, News, Scholar, Shopping, Maps places and reviews) and page fetching with one API key."
+version = "0.1.2"
+description = "Suprsonic for Haystack: Google search (web, News, Scholar, Shopping, Maps places and reviews), cloud-safe YouTube/TikTok/Instagram video transcripts, and page fetching with one API key."
 readme = "README.md"
 requires-python = ">=3.11"
 license = "MIT"
 authors = [{ name = "Suprsonic", email = "support@suprsonic.ai" }]
-keywords = ["haystack", "suprsonic", "web-search", "serp", "google-maps", "scraping", "rag", "agents"]
+keywords = ["haystack", "suprsonic", "web-search", "serp", "google-maps", "scraping", "youtube-transcript", "video-transcript", "rag", "agents"]
 classifiers = [
   "Programming Language :: Python :: 3",
   "License :: OSI Approved :: MIT License",
