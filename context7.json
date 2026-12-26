@@ -1,14 +1,16 @@
 {
   "$schema": "https://context7.com/schema/context7.json",
-  "projectTitle": "Suprsonic Components for deepset Haystack",
-  "description": "Single-key unified API and hosted MCP server (28 tools: Google Search, Maps, Markdown scrape, email verification, company enrichment, voice TTS/STT, video download & ad breakdown) for AI agents.",
+  "projectTitle": "suprsonic-haystack (Haystack RAG Search, Scrape & Enrichment Components)",
+  "description": "Haystack components for Google Search, News, Scholar, Maps, anti-bot Markdown scraping, and B2B enrichment via Suprsonic.",
   "folders": [
     "."
   ],
   "excludeFolders": [
-    "node_modules",
-    "dist",
     ".git",
     "__pycache__"
+  ],
+  "rules": [
+    "Install via `pip install suprsonic-haystack`. Set `SUPRSONIC_API_KEY` (25 free credits, no card: https://suprsonic.ai/get-api-key). Failed calls cost $0.",
+    "Try live with zero login at https://suprsonic.ai/playground. Hosted Streamable HTTP MCP: https://suprsonic.ai/v1/mcp."
   ]
 }
